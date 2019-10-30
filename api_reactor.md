@@ -57,10 +57,10 @@ print(hot_name.. ": " ..percent.."%") -- print example: "hot_coolant: 20%"
 
 ## `getFuelRemainig` - get least duration of uranium or MOX cells.
 
-> *usaly equal remainig time in seconds*
+> *usually equal left time in seconds*
 ```lua
 remainig = reactor.getFuelRemaining()
-print("remainig: "..remainig) -- example print: "remainig: 1587"
+print("left: "..remainig) -- example print: "left: 1587"
 ```
 
 ## `hasDepleted` - return true, if reactor has depleted uranium or MOX cells
