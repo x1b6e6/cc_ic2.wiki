@@ -12,6 +12,8 @@
   - [`isActive` - return true, if reactor is active.](#isactive---return-true-if-reactor-is-active)
   - [`getSizeInvertory` - get size internal invertory of reactor](#getsizeinvertory---get-size-internal-invertory-of-reactor)
   - [`getStackInSlot` - get information about reactor component in slot: name, count, durability, maximal damage](#getstackinslot---get-information-about-reactor-component-in-slot-name-count-durability-maximal-damage)
+  - [`getStatePrototype` - get status from all `prototype heat vent v2` into reactor](#getstateprototype---get-status-from-all-prototype-heat-vent-v2-into-reactor)
+  - [`setStatePrototype` - set status for all `prototype heat vent v2` into reactor](#setstateprototype---set-status-for-all-prototype-heat-vent-v2-into-reactor)
 
 ## `getOut` - get current output of reactor, and units (`Eu/t` for single mode and `H/t` for fluid mode).
 
@@ -92,7 +94,7 @@ print("size: "..size) -- print example: "size: 54"
 
 ## `getStackInSlot` - get information about reactor component in slot: name, count, durability, maximal damage
 
-> indexing slots: from first row, first column (only accessible cells)
+> *Note: indexing of slots start from first row, first column (only accessible cells)*
 
 ```lua
 item_name, item_count, item_durability, item_max_damage = reactor.getStackInSlot(5) -- get information about item in 5th slot
@@ -100,5 +102,22 @@ item_name, item_count, item_durability, item_max_damage = reactor.getStackInSlot
 durability_percent = (item_durability * 100) / item_max_damage
 
 print(item_name..": "..durability_percent) -- print example: "prototype_heat_vent: 85%"
+```
 
+## `getStatePrototype` - get status from all `prototype heat vent v2` into reactor
+
+> *Note: if few vents has different status, return average status*
+
+```lua
+status = reactor.getStatePrototype()
+
+if status < 0.5 then
+    -- some actions
+end
+```
+
+## `setStatePrototype` - set status for all `prototype heat vent v2` into reactor
+
+```lua
+reactor.setStatePrototype(0.6)
 ```
